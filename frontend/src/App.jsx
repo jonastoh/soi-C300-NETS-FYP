@@ -1,122 +1,86 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import AppLayout from './components/layout/AppLayout.jsx'
+import Alerts from './pages/Alerts.jsx'
+import Analytics from './pages/Analytics.jsx'
+import Home from './pages/Home.jsx'
+import Reconciliation from './pages/Reconciliation.jsx'
+import Reports from './pages/Reports.jsx'
+import Settings from './pages/Settings.jsx'
+import Support from './pages/Support.jsx'
+import Transactions from './pages/Transactions.jsx'
 
-function App() {
-  const [count, setCount] = useState(0)
+const pages = [
+  {
+    path: '/',
+    title: 'Home / Overview',
+    heading: 'Overview',
+    icon: 'home',
+    description: 'A single place to view your merchant activity, settlements, and business insights.',
+    Page: Home,
+  },
+  {
+    path: '/analytics',
+    title: 'Dashboard & Analytics',
+    icon: 'analytics',
+    description: 'Explore sales patterns and see how your business performs across payment channels.',
+    Page: Analytics,
+  },
+  {
+    path: '/reconciliation',
+    title: 'Reconciliation & Settlements',
+    icon: 'settlement',
+    description: 'Review matched payments, look into discrepancies, and keep track of settlements.',
+    Page: Reconciliation,
+  },
+  {
+    path: '/transactions',
+    title: 'Transactions & Data',
+    icon: 'transactions',
+    description: 'Look up individual payments and access your merchant transaction records.',
+    Page: Transactions,
+  },
+  {
+    path: '/reports',
+    title: 'Invoices & Reports',
+    icon: 'file',
+    description: 'Find merchant invoices and accounting reports in one place.',
+    Page: Reports,
+  },
+  {
+    path: '/alerts',
+    title: 'Alerts & Notifications',
+    icon: 'bell',
+    description: 'Review updates about your merchant account, payments, and settlements.',
+    Page: Alerts,
+  },
+  {
+    path: '/settings',
+    title: 'Merchant Settings',
+    icon: 'settings',
+    description: 'Find your business details, account preferences, and security settings.',
+    Page: Settings,
+  },
+  {
+    path: '/support',
+    title: 'Help & Support',
+    icon: 'help',
+    description: 'Find answers and support for payments, settlements, and invoices.',
+    Page: Support,
+  },
+]
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const router = createBrowserRouter([
+  {
+    element: <AppLayout pages={pages} />,
+    children: pages.map(({ Page, path, ...details }) => ({
+      path,
+      element: <Page />,
+      handle: details,
+    })),
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+])
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+export default function App() {
+  return <RouterProvider router={router} />
 }
-
-export default App
