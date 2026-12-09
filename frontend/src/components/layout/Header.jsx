@@ -1,4 +1,5 @@
 import Icon from '../common/Icon.jsx'
+import DemoMerchantSelector from '../../merchant/DemoMerchantSelector.jsx'
 
 export default function Header({ title, menuOpen, toggleMenu }) {
   return (
@@ -14,10 +15,7 @@ export default function Header({ title, menuOpen, toggleMenu }) {
       <div className="header-tools">
         <span className="prototype-badge">Student Prototype</span>
         <span className="header-bell" aria-hidden="true"><Icon name="bell" size={19} /></span>
-        <span className="merchant-identity">
-          <span className="merchant-avatar" aria-hidden="true"><Icon name="profile" size={18} /></span>
-          <span>Demo Merchant</span>
-        </span>
+        <DemoMerchantSelector />
       </div>
     </header>
   )

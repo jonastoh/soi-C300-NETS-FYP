@@ -3,9 +3,10 @@ export const PAYMENT_CHANNELS = ["NETS QR", "NETS Click", "eNETS", "Cards", "SGQ
 export const DEMO_MERCHANT_CODES = ["DEMO-M001", "DEMO-M002"];
 
 export class RequestError extends Error {
-  constructor(message, status = 400) {
+  constructor(message, status = 400, code) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 

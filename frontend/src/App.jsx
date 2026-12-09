@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import AppLayout from './components/layout/AppLayout.jsx'
+import DemoMerchantProvider from './merchant/DemoMerchantProvider.jsx'
+import MerchantPage from './merchant/MerchantPage.jsx'
 import Alerts from './pages/Alerts.jsx'
 import Analytics from './pages/Analytics.jsx'
 import Home from './pages/Home.jsx'
@@ -37,13 +39,15 @@ const pages = [
     title: 'Transactions & Data',
     icon: 'transactions',
     description: 'Look up individual payments and access your merchant transaction records.',
+    merchantScoped: true,
     Page: Transactions,
   },
   {
     path: '/reports',
     title: 'Invoices & Reports',
     icon: 'file',
-    description: 'Find merchant invoices and accounting reports in one place.',
+    description: 'View service-fee invoices and settlement statements for the selected demo merchant.',
+    merchantScoped: true,
     Page: Reports,
   },
   {
@@ -57,7 +61,8 @@ const pages = [
     path: '/settings',
     title: 'Merchant Settings',
     icon: 'settings',
-    description: 'Find your business details, account preferences, and security settings.',
+    description: 'View the selected demo merchant’s business profile.',
+    merchantScoped: true,
     Page: Settings,
   },
   {
@@ -72,9 +77,9 @@ const pages = [
 const router = createBrowserRouter([
   {
     element: <AppLayout pages={pages} />,
-    children: pages.map(({ Page, path, ...details }) => ({
+    children: pages.map(({ Page, path, merchantScoped, ...details }) => ({
       path,
-      element: <Page />,
+      element: merchantScoped ? <MerchantPage Page={Page} /> : <Page />,
       handle: details,
     })),
   },
@@ -82,5 +87,5 @@ const router = createBrowserRouter([
 ])
 
 export default function App() {
-  return <RouterProvider router={router} />
+  return <DemoMerchantProvider><RouterProvider router={router} /></DemoMerchantProvider>
 }

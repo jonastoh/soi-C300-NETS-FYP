@@ -1,0 +1,33 @@
+.demo-merchant-selector {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.demo-merchant-selector label {
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.demo-merchant-selector select {
+  width: clamp(140px, 26vw, 190px);
+  min-height: 32px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+}
+
+.demo-merchant-retry {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: .75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+

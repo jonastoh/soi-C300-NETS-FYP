@@ -7,7 +7,11 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     proxy: {
-      '/api': 'http://127.0.0.1:5000',
+      '/api': {
+        target: 'http://127.0.0.1:5000',
+        // The backend compares the browser Origin and Host for profile changes.
+        changeOrigin: false,
+      },
     },
   },
 })

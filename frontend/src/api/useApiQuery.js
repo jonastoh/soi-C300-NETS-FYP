@@ -8,12 +8,12 @@ export default function useApiQuery(url) {
 
   useEffect(() => {
     const controller = new AbortController()
-    requestJson(request.url, controller.signal).then(
+    requestJson(request.url, { signal: controller.signal }).then(
       (data) => {
         if (!controller.signal.aborted) setResult({ request, data })
       },
       (error) => {
-        if (!controller.signal.aborted) setResult({ request, error: error.message })
+        if (!controller.signal.aborted) setResult({ request, error: error.message, errorCode: error.code })
       },
     )
     return () => controller.abort()
@@ -23,7 +23,11 @@ export default function useApiQuery(url) {
   return {
     data: current?.data,
     error: current?.error,
+    errorCode: current?.errorCode,
     loading: current === null,
     retry: () => setAttempt((previous) => previous + 1),
+    updateData: (update) => setResult((previous) => previous?.request === request && previous.data
+      ? { ...previous, data: update(previous.data) }
+      : previous),
   }
 }

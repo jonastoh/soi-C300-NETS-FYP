@@ -1,0 +1,238 @@
+.merchant-records {
+  display: grid;
+  gap: 16px;
+}
+
+.merchant-panel,
+.merchant-dialog {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--navy);
+}
+
+.merchant-panel {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  box-shadow: 0 2px 4px #17264106;
+}
+
+.merchant-panel-heading,
+.merchant-dialog-heading,
+.merchant-actions,
+.merchant-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merchant-panel-heading h2,
+.merchant-dialog h2,
+.merchant-dialog h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.merchant-panel p,
+.merchant-dialog p,
+.merchant-future {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.merchant-panel .merchant-success {
+  color: #16665b;
+}
+
+.merchant-panel .merchant-error,
+.merchant-feedback[role="alert"] p,
+.merchant-download p {
+  color: #922f3d;
+}
+
+.merchant-feedback {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+}
+
+.merchant-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.merchant-table-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.merchant-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .84rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.merchant-table :is(th, td) {
+  padding: 10px 12px;
+}
+
+.merchant-table thead {
+  border-bottom: 1px solid var(--line);
+  background: #f8f9fc;
+  color: var(--muted);
+}
+
+.merchant-table tbody tr + tr {
+  border-top: 1px solid var(--line);
+}
+
+.merchant-link {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #344f83;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.merchant-document-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf2fa;
+  color: #344f83;
+  font-weight: 650;
+}
+
+.merchant-document-status[data-status='PAID'] {
+  background: #e7f5f2;
+  color: #16665b;
+}
+
+.merchant-document-status[data-status='OVERDUE'] {
+  background: #fceef0;
+  color: #922f3d;
+}
+
+.merchant-dialog {
+  width: min(740px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+}
+
+.merchant-dialog::backdrop {
+  background: #121d3180;
+}
+
+.merchant-dialog-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.merchant-fields {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+  margin: 0;
+  font-size: .86rem;
+}
+
+.merchant-fields dt {
+  color: var(--muted);
+}
+
+.merchant-fields dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.statement-entries,
+.merchant-download {
+  display: grid;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.merchant-download {
+  justify-items: start;
+}
+
+.statement-fixture-note {
+  display: block;
+  max-width: 180px;
+  margin-top: 4px;
+  color: #922f3d;
+  font-weight: 550;
+  white-space: normal;
+}
+
+.merchant-profile-form {
+  display: grid;
+  width: min(100%, 510px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+
+.merchant-profile-form label {
+  display: grid;
+  gap: 4px;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.merchant-profile-form input,
+.merchant-button {
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+}
+
+.merchant-profile-form input {
+  width: 100%;
+  font-weight: 400;
+}
+
+.merchant-actions {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+
+.merchant-button {
+  justify-content: center;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.merchant-button:hover:enabled {
+  background: #edf2fa;
+}
+
+.merchant-button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+.merchant-button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.merchant-button-primary:hover:enabled {
+  background: #952638;
+}
