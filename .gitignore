@@ -1,7 +1,10 @@
-# Node.js dependencies
+# Node.js Dependencies
 node_modules/
 
-# Environment variables and API keys
+# Environment Variables & Secrets
 .env
 .env.*
 !.env.example
+
+# Build Files
+dist/

@@ -1,18 +1,48 @@
 import express from "express";
-import "dotenv/config";
+import { pathToFileURL } from "node:url";
+import { getPool } from "./config/db.js";
+import { transactionsRouter } from "./routes/transactions.routes.js";
+import { settlementsRouter } from "./routes/settlements.routes.js";
+import { RequestError } from "./validation.js";
 
-const app = express();
-const PORT = process.env.PORT || 5000;
+export function createApp(db = { execute: (sql, params) => getPool().execute(sql, params) }) {
+  const app = express();
 
-app.use(express.json());
-
-app.get("/api/health", (req, res) => {
-  res.json({
-    status: "ok",
-    message: "NETS Merchant Portal backend is running"
+  app.get("/api/health", (req, res) => {
+    res.json({
+      status: "ok",
+      message: "NETS Merchant Portal backend is running"
+    });
   });
-});
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+  app.use("/api/transactions", transactionsRouter(db));
+  app.use("/api/settlements", settlementsRouter(db));
+  app.use("/api", (req, res) => {
+    res.status(404).json({ error: "API endpoint not found." });
+  });
+
+  app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    if (error instanceof RequestError) {
+      return res.status(error.status).json({ error: error.message });
+    }
+    if (error instanceof URIError && error.status === 400) {
+      return res.status(400).json({ error: "Invalid request URL." });
+    }
+    res.status(503).json({ error: "Database request failed. Check backend database readiness." });
+  });
+
+  return app;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const port = Number(process.env.PORT || 5000);
+  if (process.env.NODE_ENV === "production" || !Number.isInteger(port) || port < 1 || port > 65535) {
+    console.error("Use a valid port and run this server in local development.");
+    process.exitCode = 1;
+  } else {
+    createApp().listen(port, "127.0.0.1", () => {
+      console.log(`Server running on http://127.0.0.1:${port}`);
+    });
+  }
+}
